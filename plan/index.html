@@ -251,8 +251,8 @@
 
         <section id="s3" class="wide">
             <!-- TODO 기획서 3: 플러스원 페이지 이름, 한 줄 소개, 쓰는 API 표 -->
-            <h2>3. 플러스원 페이지 : <span class="todo">TODO 페이지 이름</span></h2>
-            <p><span class="todo">TODO 한 줄 소개(이 페이지에서 무엇을 할 수 있는지)</span></p>
+            <h2>3. 플러스원 페이지 : 그날의 영화표</h2>
+            <p>영화 관람 후 SNS에 인증하고 싶은 사람이 포스터와 관람 날짜, 한 줄 감상을 담은 빈티지 영화표를 만들고 스토리용 이미지로 저장할 수 있다.</p>
             <div class="tbl">
                 <table>
                     <thead>
@@ -268,10 +268,10 @@
                         <!-- TODO 기획서 3: API 한 개 = tr 한 줄. 두 개 이상이면 이 tr을 복사해 늘림 -->
                         <!-- 대표 요청 주소의 키 자리는 대문자 KEY. 키 발급 상태는 받음, 신청함(승인 대기), 필요 없음(키 없는 보조 API) 중 하나 -->
                         <tr>
-                            <td><span class="todo">TODO API 이름</span></td>
-                            <td><span class="todo">TODO 제공기관</span></td>
-                            <td><code><span class="todo">TODO https://...KEY...</span></code></td>
-                            <td><code><span class="todo">TODO 예: FOOD_KEY</span></code></td>
+                            <td>영화 검색</td>
+                            <td>The Movie Database (TMDB)</td>
+                            <td><code>https://api.themoviedb.org/3/search/movie?api_key=KEY&amp;language=ko-KR&amp;query=%EA%B8%B0%EC%83%9D%EC%B6%A9</code></td>
+                            <td><code>TMDB_KEY</code></td>
                             <td><span class="todo">TODO 받음 / 신청함(승인 대기)</span></td>
                         </tr>
                     </tbody>
@@ -285,10 +285,10 @@
             <figure>
                 <div class="shot">
                     <!-- TODO 기획서 4: 주소 줄에는 내가 부른 주소를 쓰되 키 자리는 KEY -->
-                    <div class="bar"><span class="todo">TODO 부른 주소(키 자리는 KEY)</span></div>
+                    <div class="bar">https://api.themoviedb.org/3/search/movie?api_key=KEY&amp;language=ko-KR&amp;query=%EA%B8%B0%EC%83%9D%EC%B6%A9</div>
                     <img src="call.png" alt="주소창 호출 결과">
                 </div>
-                <figcaption>call.png : <span class="todo">TODO 응답에서 무엇이 보이는지 한 줄(예: COOKRCP01.row에 레시피 5건)</span>
+                <figcaption>call.png : 영화 검색 응답의 results에서 제목(title)과 포스터 경로(poster_path)를 확인한다.
                 </figcaption>
             </figure>
             <!-- TODO 기획서 4: 안내문 9.5절 카탈로그 밖 API를 쓸 때만 아래 figure를 남기고 console.png를 넣음. 카탈로그 안 API만 쓰면 아래 figure를 통째로 지움 -->
@@ -309,7 +309,7 @@
                 </figure>
                 <figure>
                     <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
-                    <figcaption>플러스원 페이지 : <span class="todo">TODO 한 줄 설명</span></figcaption>
+                    <figcaption>플러스원 페이지 : 영화 검색과 관람 기록을 입력하면 빈티지 영화표를 미리 보고 SNS 스토리용 PNG로 저장할 수 있다.</figcaption>
                 </figure>
             </div>
         </section>
@@ -318,8 +318,8 @@
             <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
             <!-- TODO 기획서 6: 내 플러스원을 누구에게 보낼지, 왜 쓸모 있는지, 받고 싶은 페이지 아이디어 -->
             <ul>
-                <li>누구에게 : <span class="todo">TODO 예: 영화 모임을 하는 동료</span></li>
-                <li>왜 쓸모 : <span class="todo">TODO 예: 영화 고르고 간식까지 한 사이트에서</span></li>
+                <li>누구에게 : 영화를 본 뒤 SNS에 관람 기록을 공유하는 동료</li>
+                <li>왜 쓸모 : 포스터와 관람 날짜, 감상을 한 장으로 정리해 바로 공유할 수 있다.</li>
                 <li>받고 싶은 페이지 : <span class="todo">TODO 예: 원작 도서 찾기</span></li>
             </ul>
         </section>
@@ -329,7 +329,7 @@
             <!-- TODO 기획서 7: 주차별 할 일과, 실제로 일어날 수 있는 일 ⇒ 그때 할 행동(예: 정보나루 승인이 늦으면 식약처 레시피로 바꾼다) -->
             <ul>
                 <li>일정 : <span class="todo">TODO 13주차 ... / 14주차 ... / 15주차 ...</span></li>
-                <li><span class="todo">TODO 위험 1 ⇒ 그때 할 행동</span></li>
+                <li>포스터가 없거나 불러오기에 실패하면 영화 제목과 날짜를 담은 기본 표지로 티켓을 만든다.</li>
                 <li><span class="todo">TODO 위험 2 ⇒ 그때 할 행동</span></li>
             </ul>
         </section>
