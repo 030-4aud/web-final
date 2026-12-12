@@ -11,6 +11,7 @@ const CONFIG = {
     { id: "ktw6678", name: "스파이더맨 시네마 보드" },
     { id: "bowmouse", name: "무비 앤 북" },
     { id: "03hyunseok04-crypto", name: "일석이조" },
-    { id: "sso1126", name: "ANIMOTION" }
+    { id: "sso1126", name: "ANIMOTION" },
+    { id: "binbin-ai", name: "개봉일에 어떤 사건이?" }
   ]
 };
