@@ -1,0 +1,419 @@
+.chromacel {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 55px 0 90px;
+  color: #3d3540;
+}
+
+/* 페이지 소개 */
+.intro {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.intro-label,
+.result-label {
+  color: #b17b9b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.intro h1 {
+  margin: 12px 0;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 800;
+}
+
+.intro > p:last-child {
+  color: #817985;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+
+/* 색상 선택 영역 */
+.color-section {
+  padding: 35px;
+  border: 1px solid #eee4ec;
+  border-radius: 22px;
+  background: #fffafd;
+  text-align: center;
+}
+
+.color-section h2 {
+  margin: 0 0 10px;
+  font-size: 23px;
+}
+
+.section-description {
+  margin: 0 0 28px;
+  color: #918793;
+  font-size: 14px;
+}
+
+.color-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.color-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #eadfe8;
+  border-radius: 30px;
+  background: white;
+  color: #554b56;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.color-chip span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--chip-color);
+  border: 1px solid #00000012;
+}
+
+.color-chip:hover,
+.color-chip.active {
+  border-color: #c58eae;
+  background: #f9edf4;
+  transform: translateY(-2px);
+}
+
+.custom-color {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0;
+  color: #6e626e;
+  font-size: 14px;
+}
+
+.custom-color input {
+  width: 45px;
+  height: 38px;
+  padding: 2px;
+  border: 1px solid #e5d8e3;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+#selectedColorText {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.search-btn {
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 30px;
+  background: #dba6c3;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search-btn:hover {
+  background: #c98daf;
+  transform: translateY(-2px);
+}
+
+
+/* 검색 결과 */
+.result-section {
+  margin-top: 65px;
+}
+
+.result-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.result-heading h2 {
+  margin: 5px 0 8px;
+  font-size: 25px;
+}
+
+.result-heading p:last-child {
+  color: #928893;
+  font-size: 14px;
+}
+
+.selected-color-preview {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 5px solid white;
+  border-radius: 50%;
+  background: #EFA8C5;
+  box-shadow: 0 0 0 1px #e8dce6;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 25px 18px;
+}
+
+.movie-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eee7ed;
+  border-radius: 13px;
+  background: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px #00000012;
+}
+
+.poster-wrap {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #f1edf1;
+}
+
+.poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.like-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffdf;
+  color: #b8aab5;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.like-btn.liked {
+  color: #e66d9b;
+}
+
+.movie-info {
+  padding: 12px;
+}
+
+.movie-info h3 {
+  margin: 0 0 6px;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movie-info p {
+  margin: 0;
+  color: #958b95;
+  font-size: 12px;
+}
+
+.palette-label {
+  margin-top: 12px;
+  color: #8b808b;
+  font-size: 11px;
+}
+
+.palette-colors {
+  display: flex;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.palette-color {
+  width: 19px;
+  height: 19px;
+  border: 1px solid #00000012;
+  border-radius: 50%;
+}
+
+.match-score {
+  margin-top: 9px;
+  color: #b17b9b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* 더 보기 */
+.more-btn {
+  display: block;
+  margin: 35px auto 0;
+  padding: 13px 28px;
+  border: 1px solid #d9b4cb;
+  border-radius: 30px;
+  background: white;
+  color: #a66f90;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.more-btn:hover {
+  background: #fbf1f7;
+}
+
+.loading-message,
+.empty-message {
+  padding: 30px 10px;
+  color: #958995;
+  text-align: center;
+  font-size: 14px;
+}
+
+
+/* 찜 목록 */
+.liked-section {
+  margin-top: 85px;
+  padding-top: 35px;
+  border-top: 1px solid #eee5ec;
+}
+
+.liked-section h2 {
+  margin-bottom: 8px;
+  font-size: 23px;
+}
+
+.liked-section > p {
+  margin-bottom: 25px;
+  color: #928893;
+  font-size: 14px;
+}
+
+
+/* 상세 정보 다이얼로그 */
+.movie-dialog {
+  position: fixed;
+  width: min(650px, 90%);
+  max-width: 650px;
+  max-height: 85vh;
+  padding: 30px;
+  border: 0;
+  border-radius: 18px;
+  background: white;
+  color: #3d3540;
+}
+
+.movie-dialog::backdrop {
+  background: #211b25a6;
+}
+
+.close-dialog {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: 0;
+  background: transparent;
+  color: #776b77;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.dialog-layout {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.dialog-poster {
+  width: 38%;
+  max-width: 210px;
+  border-radius: 10px;
+}
+
+.dialog-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.dialog-text h2 {
+  margin: 10px 0;
+}
+
+.dialog-text p {
+  color: #817782;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.dialog-palette {
+  display: flex;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.dialog-palette span {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+
+
+/* 반응형 */
+@media (max-width: 850px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .plusone {
+    padding-top: 35px;
+  }
+
+  .color-section {
+    padding: 25px 15px;
+  }
+
+  .color-chip {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .movie-info {
+    padding: 9px;
+  }
+
+  .result-heading h2 {
+    font-size: 21px;
+  }
+
+  .dialog-layout {
+    flex-direction: column;
+  }
+
+  .dialog-poster {
+    width: 55%;
+    max-width: 180px;
+  }
+}
