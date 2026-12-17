@@ -10,46 +10,67 @@
 ## 페이지
 | 페이지 | 파일 | 보여 주는 것 |
 |---|---|---|
-| 보드 | index.html, board.js, board.css | |
-| 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | |
-| 상세 | detail.html, detail.js, detail.css | |
-| 플러스원 | pages/내아이디/ | |
+| 보드 | index.html, board.js, board.css | TMDB의 국내 상영작을 카드로 보여 준다. 영화 제목을 검색하고, 평점순·최신 개봉순·제목 가나다순으로 정렬할 수 있다. 찜 추가·해제와 전체 삭제를 지원한다. |
+| 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | KOBIS의 전날 국내 박스오피스 순위를 보여 준다. 영화별 개봉일, 당일·누적 관객 수, 순위 변동을 확인할 수 있다. |
+| 상세 | detail.html, detail.js, detail.css | 보드에서 선택한 영화의 포스터, 개봉일, 평점, 장르, 상영시간, 줄거리를 보여 준다. |
+| 플러스원 | pages/030-4aud/ | TMDB에서 영화를 검색하고, 포스터에 관람 날짜·별점·한 줄 감상을 담아 SNS 인증용 영화표를 만든다. 영화표를 미리 보고 PNG 이미지로 저장할 수 있다. |
 
 ## 사용 API
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
 |---|---|---|---|---|
-| TMDB | | | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
-| KOBIS | 영화진흥위원회 | | KOBIS_KEY | 박스오피스 |
-| (플러스원 API) | | | | 플러스원 |
+| TMDB | The Movie DataBase | KEY | TMDB_KEY | 보드, 상세, 박스오피스(포스터), 플러스원 |
+| KOBIS | 영화진흥위원회 | KEY | KOBIS_KEY | 박스오피스 |
 
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
 |---|---|---|
-| 1 TMDB 실시간 목록 | | |
-| 2 요청을 바꾸는 검색 | | |
-| 3 정렬 2가지 | | |
-| 4 상세 두 번째 호출(목록에 없던 정보 2개) | | |
-| 5 찜과 찜 모두 지우기 | | |
-| 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | | |
-| 플러스원 페이지(키가 필요한 API) | | |
-| 도전 과제(했다면 이름) | | |
+| 1 TMDB 실시간 목록 | 완성 | 보드에서 ‘지금 상영 중’을 열어 TMDB의 국내 상영작 목록과 영화 카드의 제목, 평점, 포스터를 확인한다. |
+| 2 요청을 바꾸는 검색 | 완성 |	보드 검색창에 ‘기생충’을 입력하고 Enter를 눌러 검색 결과를 확인한다. 검색어를 지운 뒤 Enter를 누르면 현재 상영작 목록으로 돌아간다. |
+| 3 정렬 2가지 | 완성 | 보드에서 ‘평점순’, ‘최신 개봉순’, ‘제목 가나다순’을 차례로 선택해 카드 순서가 바뀌는지 확인한다. 검색 결과에도 같은 정렬을 적용할 수 있다. |
+| 4 상세 두 번째 호출(목록에 없던 정보 2개) | 완성 | 보드에서 영화 카드를 눌러 상세 페이지로 이동한 뒤, 영화 ID로 별도 조회한 장르와 상영시간을 확인한다. |
+| 5 찜과 찜 모두 지우기 | 완성 | 영화 카드의 하트를 눌러 찜 개수가 늘어나는지 확인한다. 새로고침 후에도 찜이 유지되는지 본 뒤, ‘찜 모두 지우기’를 눌러 0개가 되는지 확인한다. |
+| 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | 완성 | ‘어제 박스오피스’에서 순위, 관객 수, 순위 변동을 확인한다. |
+| 7 플러스원 페이지 | 완성 | ‘내 플러스원’에서 영화 제목을 검색하고 영화를 선택한다. 관람 날짜와 한 줄 감상을 입력한 뒤 미리보기와 ‘영화표 이미지 저장’으로 PNG를 확인한다. |
 
 ## 주고받은 페이지
 보낸 PR(아웃바운드: 내 플러스원을 받아 간 사람)
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
-| | |
+| binbin-ai | https://github.com/binbin-ai/web-final/pull/5 |
+| 03hyunseok04-crypto | https://github.com/03hyunseok04-crypto/web-final/pull/3 |
+| quangkhai030215 | https://github.com/quangkhai030215/web-final/pull/5 |
+| 2651017 | https://github.com/2651017/web-final/pull/1 |
+| bowmouse | https://github.com/bowmouse/web-final/pull/6 |
+| rij6514 | https://github.com/rij6514/web-final/pull/1 |
+| imzero281 | https://github.com/imzero281/web-final/pull/3 |
+| kimss07 | https://github.com/kimss07/web-final/pull/1 |
+| YeirmKim | https://github.com/YeirmKim/web-final/pull/3 |
+| hagg0707 | https://github.com/hagg0707/web-final/pull/1 |
+| ijoite | https://github.com/ijoite/web-final/pull/2 |
+| hywoo325 | https://github.com/hywoo325/web-final/pull/1 |
+| nan041768-ui | https://github.com/nan041768-ui/web-final/pull/3 |
+| sso1126 | https://github.com/sso1126/web-final/pull/4 |
+| nazign | https://github.com/nazign/web-final/pull/5 |
+
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 |---|---|---|
-| | | |
+| 03hyunseok04-crypto | https://github.com/030-4aud/web-final/pull/8 |
+| binbin-ai | https://github.com/030-4aud/web-final/pull/11 |
+| bowmouse | https://github.com/030-4aud/web-final/pull/2 |
+| hywoo325 | https://github.com/030-4aud/web-final/pull/3 |
+| imzero281 | https://github.com/030-4aud/web-final/pull/1 |
+| kimss07 | https://github.com/030-4aud/web-final/pull/6 |
+| ktw6678 | https://github.com/030-4aud/web-final/pull/7 |
+| nan041768-ui | https://github.com/030-4aud/web-final/pull/5 |
+| sso1126 | https://github.com/030-4aud/web-final/pull/10 |
 
 ## 첫 사용자 의견과 고친 것
-- 받은 의견 3줄 :
-- 고친 것 1개 :
+- 받은 의견 3줄 : 그날의 영화표(보낸 사람의 플러스원 페이지)에서 검색, 날짜 선택, 영화표 이미지 저장 등의 기능을 확인하였습니다. 검색창에 공란을 기입하고 엔터 또는 검색 버튼 클릭시 "이 입력란을 작성하세요."라는 문구도 확인하였습니다.
+- 고친 것 1개 : 피드백에 수정사항이 없어, 사용자의 의견에 따라 변경된 건 없습니다.
 
 ## 생성형 AI 사용 내역 (없으면 "없음")
 - 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일 :
