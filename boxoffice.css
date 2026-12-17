@@ -45,7 +45,7 @@
 
 .bo-info {
   flex: 1;
-  min-width: 0;          /* 긴 영화 제목이 줄을 바꾸게 */
+  min-width: 0;
 }
 
 .bo-info h2 {

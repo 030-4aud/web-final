@@ -9,7 +9,6 @@ body.movie-ticket-page {
 
 .ticket-page {
   box-sizing: border-box;
-  
   margin-inline: auto;
   padding: 0 16px 32px;
 }
