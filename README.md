@@ -58,15 +58,15 @@
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 |---|---|---|
-| 03hyunseok04-crypto | https://github.com/030-4aud/web-final/pull/8 |
-| binbin-ai | https://github.com/030-4aud/web-final/pull/11 |
-| bowmouse | https://github.com/030-4aud/web-final/pull/2 |
-| hywoo325 | https://github.com/030-4aud/web-final/pull/3 |
-| imzero281 | https://github.com/030-4aud/web-final/pull/1 |
-| kimss07 | https://github.com/030-4aud/web-final/pull/6 |
-| ktw6678 | https://github.com/030-4aud/web-final/pull/7 |
-| nan041768-ui | https://github.com/030-4aud/web-final/pull/5 |
-| sso1126 | https://github.com/030-4aud/web-final/pull/10 |
+| 03hyunseok04-crypto | 일석이조 | https://github.com/030-4aud/web-final/pull/8 |
+| binbin-ai | 개봉일에 어떤 사건이? | https://github.com/030-4aud/web-final/pull/11 |
+| bowmouse | 무비 앤 북 | https://github.com/030-4aud/web-final/pull/2 |
+| hywoo325 | 대전 탐방 | https://github.com/030-4aud/web-final/pull/3 |
+| imzero281 | 옷씨 | https://github.com/030-4aud/web-final/pull/1 |
+| kimss07 | 자전거 위치 찾기 | https://github.com/030-4aud/web-final/pull/6 |
+| ktw6678 | 스파이더맨 시네마 보드 | https://github.com/030-4aud/web-final/pull/7 |
+| nan041768-ui | 과몰입보드 | https://github.com/030-4aud/web-final/pull/5 |
+| sso1126 | ChromaCel | https://github.com/030-4aud/web-final/pull/10 |
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 : 그날의 영화표(보낸 사람의 플러스원 페이지)에서 검색, 날짜 선택, 영화표 이미지 저장 등의 기능을 확인하였습니다. 검색창에 공란을 기입하고 엔터 또는 검색 버튼 클릭시 "이 입력란을 작성하세요."라는 문구도 확인하였습니다.
