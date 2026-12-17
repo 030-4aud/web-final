@@ -13,10 +13,19 @@ const saveButton = document.getElementById("save-ticket");
 const status = document.getElementById("ticket-status");
 const posterBase = "https://image.tmdb.org/t/p/";
 const serif = '"Noto Serif KR", "Noto Serif CJK KR", "Batang", Georgia, serif';
-const sans = '"Malgun Gothic", "Noto Sans CJK KR", system-ui, sans-serif';
+const searchStatus = document.getElementById("movie-search-status");
+const dateDisplay = document.getElementById("date-display");
+const sampleTitle = document.getElementById("q").placeholder;
+const sampleReview = review.placeholder;
+const sampleCover = new Image();
+const paperTexture = new Image();
+const exportScale = 3;
+const ticketWidth = ticket.width / exportScale;
+const ticketHeight = ticket.height / exportScale;
 
 // 출처: MDN CanvasRenderingContext2D, MDN Date
 const ctx = ticket.getContext("2d");
+ctx.scale(exportScale, exportScale);
 const today = new Date();
 const month = ("0" + (today.getMonth() + 1)).slice(-2);
 const day = ("0" + today.getDate()).slice(-2);
@@ -27,43 +36,57 @@ let poster = null;
 let posterLoading = false;
 let exporting = false;
 
+function showSearchStatus(message) {
+  searchStatus.textContent = message;
+  searchStatus.hidden = !message;
+}
+
 async function loadPlusOne(event) {
   event.preventDefault();
   const query = document.getElementById("q").value.trim();
   if (query === "") {
-    setState(result, "empty", "영화 제목을 입력해 주세요.");
+    showSearchStatus("영화 제목을 입력해 주세요.");
     return;
   }
 
-  const key = getKey("TMDB_KEY");   // 내 폴더 keys.js의 키
+  const key = typeof getKey === "function"
+    ? getKey("TMDB_KEY")
+    : (typeof KEYS !== "undefined" ? KEYS.TMDB_KEY : "");
   result.replaceChildren();
   result.hidden = true;
-  if (key === "") {
-    setState(result, "error", "이 폴더의 keys.js에 TMDB_KEY를 넣어 주세요.");
+  if (!key || !key.trim()) {
+    showSearchStatus("이 폴더의 keys.js에 TMDB_KEY를 넣어 주세요.");
     return;
   }
 
   const submit = search.querySelector("button");
   submit.disabled = true;
-  setState(result, "loading", "불러오는 중입니다.");
+  showSearchStatus("불러오는 중입니다.");
   try {
-    // 1. 주소 조립: 공용 tmdbUrl이 검색어와 키를 인코딩합니다.
-    const url = tmdbUrl("search/movie", { query: query, include_adult: "false" });
-    // 2. 불러오기
-    const data = await fetchJSON(url);
+    // 공용 사이트에서 제공하는 API 도우미를 우선 사용합니다.
+    const params = { query, include_adult: "false" };
+    let data;
+    if (typeof tmdbUrl === "function" && typeof fetchJSON === "function") {
+      data = await fetchJSON(tmdbUrl("search/movie", params));
+    } else {
+      const queryString = new URLSearchParams({ ...params, api_key: key, language: "ko-KR" });
+      const response = await fetch("https://api.themoviedb.org/3/search/movie?" + queryString);
+      if (!response.ok) throw new Error("TMDB " + response.status);
+      data = await response.json();
+    }
     // 3. 응답 경로 찾기
     const movies = data.results;
     if (movies.length === 0) {
-      setState(result, "empty", "찾은 영화가 없습니다.");
+      showSearchStatus("찾은 영화가 없습니다.");
       return;
     }
 
     // 4. 화면에 넣기: textContent로 제목을 넣습니다.
-    setState(result, "done", "");
+    showSearchStatus("");
     movies.slice(0, 8).forEach(addMovieButton);
     result.hidden = false;
   } catch (err) {
-    setState(result, "error", "불러오지 못했습니다(" + err.message + ")");
+    showSearchStatus("불러오지 못했습니다(" + err.message + ")");
   } finally {
     submit.disabled = false;
   }
@@ -90,6 +113,7 @@ function addMovieButton(movie) {
     result.querySelectorAll("button").forEach(function (item) {
       item.setAttribute("aria-pressed", String(item === button));
     });
+    document.getElementById("q").value = movie.title;
     selectMovie(movie);
   });
   result.append(button);
@@ -97,6 +121,7 @@ function addMovieButton(movie) {
 
 function selectMovie(movie) {
   selectedMovie = movie;
+  review.placeholder = "오늘 기억하고 싶은 장면";
   poster = null;
   posterLoading = Boolean(movie.poster_path);
   status.textContent = posterLoading ? "포스터 불러오는 중…" : "";
@@ -125,6 +150,75 @@ function selectMovie(movie) {
   image.src = posterBase + "w500" + movie.poster_path;
 }
 
+// 포인트, 좌표와 글자 크기는 시안의 영화표(502×244)에 맞춥니다.
+function traceTicket() {
+  const edgeHoles = [50, 79, 108, 137, 166, 195];
+  const radius = 8;
+  ctx.beginPath();
+  ctx.moveTo(25, 0);
+  ctx.lineTo(396, 0);
+  ctx.quadraticCurveTo(401, 0, 401, 5);
+  ctx.quadraticCurveTo(401, 0, 406, 0);
+  ctx.lineTo(477, 0);
+  ctx.quadraticCurveTo(479, 24, 502, 30);
+  for (const y of edgeHoles) {
+    ctx.lineTo(502, y - radius);
+    ctx.arc(502, y, radius, -Math.PI / 2, Math.PI / 2, true);
+  }
+  ctx.lineTo(502, 214);
+  ctx.quadraticCurveTo(480, 219, 477, 244);
+  ctx.lineTo(406, 244);
+  ctx.quadraticCurveTo(401, 244, 401, 239);
+  ctx.quadraticCurveTo(401, 244, 396, 244);
+  ctx.lineTo(25, 244);
+  ctx.quadraticCurveTo(22, 220, 0, 214);
+  for (const y of edgeHoles.slice().reverse()) {
+    ctx.lineTo(0, y + radius);
+    ctx.arc(0, y, radius, Math.PI / 2, -Math.PI / 2, true);
+  }
+  ctx.lineTo(0, 30);
+  ctx.quadraticCurveTo(23, 24, 25, 0);
+  ctx.closePath();
+}
+
+function traceFrame(inset) {
+  ctx.beginPath();
+  ctx.moveTo(39 + inset, 13 + inset);
+  ctx.lineTo(465 - inset, 13 + inset);
+  ctx.lineTo(485 - inset, 34 + inset);
+  ctx.lineTo(485 - inset, 210 - inset);
+  ctx.lineTo(465 - inset, 231 - inset);
+  ctx.lineTo(39 + inset, 231 - inset);
+  ctx.lineTo(18 + inset, 210 - inset);
+  ctx.lineTo(18 + inset, 34 + inset);
+  ctx.closePath();
+}
+
+function drawPoster() {
+  const x = 29;
+  const y = 23;
+  const width = 158;
+  const height = 199;
+  ctx.save();
+  traceFrame(8);
+  ctx.clip();
+  const image = poster || sampleCover;
+  if (image.complete && image.naturalWidth) {
+    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const imageWidth = image.naturalWidth * scale;
+    const imageHeight = image.naturalHeight * scale;
+    ctx.beginPath();
+    ctx.rect(x, y, width, height);
+    ctx.clip();
+    ctx.drawImage(image, x + (width - imageWidth) / 2, y + (height - imageHeight) / 2,
+      imageWidth, imageHeight);
+  } else {
+    ctx.fillStyle = "#68454a";
+    ctx.fillRect(x, y, width, height);
+  }
+  ctx.restore();
+}
+
 // 출처: MDN CanvasRenderingContext2D.measureText
 function wrapText(text, width) {
   const lines = [];
@@ -134,143 +228,112 @@ function wrapText(text, width) {
       lines.push(line.trimEnd());
       line = "";
     }
-    if (line || character !== " ") {
-      line += character;
-    }
+    if (line || character !== " ") line += character;
   }
-  if (line) lines.push(line);
+  if (line) lines.push(line.trimEnd());
   return lines;
 }
 
-function drawTitle(title) {
-  let size = 63;
-  ctx.font = "bold " + size + "px " + serif;
-  let lines = wrapText(title, 440);
-  while (lines.length > 4 && size > 35) {
-    size -= 4;
-    ctx.font = "bold " + size + "px " + serif;
-    lines = wrapText(title, 440);
+function drawFittedText(text, centerX, centerY, width, maxLines, size, minSize, weight) {
+  ctx.font = weight + " " + size + "px " + serif;
+  let lines = wrapText(text, width);
+  while (lines.length > maxLines && size > minSize) {
+    size -= 1;
+    ctx.font = weight + " " + size + "px " + serif;
+    lines = wrapText(text, width);
   }
-  if (lines.length > 4) {
-    lines = lines.slice(0, 4);
-    lines[3] = lines[3].slice(0, -1) + "…";
+  if (lines.length > maxLines) {
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = Array.from(lines[maxLines - 1]).slice(0, -1).join("") + "…";
   }
+  const lineHeight = size * 1.16;
+  const firstLineY = centerY - (lines.length - 1) * lineHeight / 2;
   lines.forEach(function (line, index) {
-    ctx.fillText(line, 512, 834 + index * (size + 10));
+    ctx.fillText(line, centerX, firstLineY + index * lineHeight, width);
   });
 }
 
-function drawPoster() {
-  const x = 136;
-  const y = 658;
-  const width = 316;
-  const height = 474;
-  if (poster) {
-    const scale = Math.min(width / poster.width, height / poster.height);
-    const fittedWidth = poster.width * scale;
-    const fittedHeight = poster.height * scale;
-    ctx.fillStyle = "#533635";
-    ctx.fillRect(x, y, width, height);
-    ctx.drawImage(poster, x + (width - fittedWidth) / 2, y + (height - fittedHeight) / 2,
-      fittedWidth, fittedHeight);
-    return;
+function drawStub(date) {
+  ctx.save();
+  ctx.strokeStyle = "#793e33";
+  ctx.lineWidth = 1.4;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath();
+  ctx.moveTo(401, 9);
+  ctx.lineTo(401, 236);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const barWidths = [2, 1, 3, 1, 2, 1, 2, 3, 1, 1, 3, 2, 1, 3, 2, 1, 2, 1, 3, 2, 1, 2, 3, 1, 2];
+  let barY = 56;
+  ctx.fillStyle = "#67231c";
+  for (const barWidth of barWidths) {
+    ctx.fillRect(426, barY, 35, barWidth);
+    barY += barWidth + 1.8;
   }
 
-  const cover = ctx.createLinearGradient(x, y, x + width, y + height);
-  cover.addColorStop(0, "#b76e76");
-  cover.addColorStop(0.55, "#d8a297");
-  cover.addColorStop(1, "#563c49");
-  ctx.fillStyle = cover;
-  ctx.fillRect(x, y, width, height);
-  ctx.strokeStyle = "#f7e3c6";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(x + 16, y + 16, width - 32, height - 32);
-  ctx.fillStyle = "#fff1db";
-  ctx.textAlign = "center";
-  ctx.font = "34px " + serif;
-  ctx.fillText("CINEMA", x + width / 2, y + height / 2);
-  ctx.textAlign = "left";
-}
-
-function dashedRule(x1, y1, x2, y2) {
-  ctx.save();
-  ctx.strokeStyle = "#ac7b76";
-  ctx.lineWidth = 2;
-  ctx.setLineDash([9, 10]);
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2, y2);
-  ctx.stroke();
+  ctx.translate(446, 195);
+  ctx.rotate(-0.2);
+  ctx.strokeStyle = "#985f4a";
+  ctx.lineWidth = 1;
+  for (const radius of [34, 30]) {
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#f1dbc0";
+  ctx.fillRect(-36, -9, 72, 18);
+  ctx.strokeRect(-36, -9, 72, 18);
+  ctx.fillStyle = "#793b2b";
+  ctx.font = "12px " + serif;
+  ctx.fillText(date, 0, 1, 67);
   ctx.restore();
 }
 
-// 출처: MDN CanvasRenderingContext2D
 function drawTicket() {
   const validDate = watchedDate.value !== "" && watchedDate.validity.valid;
-  const date = validDate ? watchedDate.value.replaceAll("-", ".") : "0000.00.00";
-  const title = selectedMovie ? selectedMovie.title : "내가 본 영화";
-  const note = review.value.trim();
-  const background = ctx.createLinearGradient(0, 0, 1080, 1920);
-  background.addColorStop(0, "#ebcec4");
-  background.addColorStop(0.64, "#e4c0b8");
-  background.addColorStop(1, "#c28d91");
-  ctx.fillStyle = background;
-  ctx.fillRect(0, 0, 1080, 1920);
-  ctx.strokeStyle = "#b0827e";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(55, 65, 970, 1790);
-  ctx.strokeRect(64, 74, 952, 1772);
+  const date = validDate ? watchedDate.value.replaceAll("-", ".") : "";
+  dateDisplay.textContent = date;
+  const title = selectedMovie ? selectedMovie.title : sampleTitle;
+  const note = review.value.trim() || (selectedMovie ? "" : sampleReview);
 
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#482c29";
-  ctx.font = "bold 88px " + serif;
-  ctx.fillText("그날의 영화표", 540, 352);
-  ctx.fillStyle = "#6d4746";
-  ctx.font = "32px " + sans;
-  ctx.fillText("영화는 끝났지만, 오늘의 장면은 남으니까.", 540, 425);
-
+  // 같은 캔버스를 미리보기와 PNG에 사용합니다. 티켓 외부 픽셀은 그리지 않습니다.
+  ctx.clearRect(0, 0, ticketWidth, ticketHeight);
   ctx.save();
-  ctx.fillStyle = "#fff1d8";
-  ctx.shadowColor = "#62404455";
-  ctx.shadowBlur = 36;
-  ctx.shadowOffsetY = 12;
-  ctx.fillRect(97, 591, 886, 686);
-  ctx.restore();
-  ctx.strokeStyle = "#d4ae96";
-  ctx.strokeRect(110, 604, 860, 660);
-  dashedRule(480, 605, 480, 1168);
-  dashedRule(113, 1168, 966, 1168);
-
-  ctx.fillStyle = "#e8c5bd";
-  [97, 983].forEach(function (x) {
-    ctx.beginPath();
-    ctx.arc(x, 1168, 20, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
-  ctx.textAlign = "left";
-  drawPoster();
-  ctx.fillStyle = "#803d49";
-  ctx.font = "bold 32px " + sans;
-  ctx.fillText("관람 기록", 512, 727);
-  ctx.fillStyle = "#482c29";
-  drawTitle(title);
-  ctx.fillStyle = "#803d49";
-  ctx.font = "bold 39px " + serif;
-  ctx.fillText(date, 512, 1228);
-
-  if (note) {
-    ctx.fillStyle = "#482c29";
-    ctx.font = "42px " + serif;
-    ctx.textAlign = "center";
-    const lines = wrapText(note, 854);
-    lines.forEach(function (line, index) {
-      ctx.fillText(line, 540, 1440 + index * 60);
-    });
+  traceTicket();
+  ctx.clip();
+  ctx.fillStyle = "#efd8ba";
+  ctx.fillRect(0, 0, ticketWidth, ticketHeight);
+  if (paperTexture.complete && paperTexture.naturalWidth) {
+    ctx.fillStyle = ctx.createPattern(paperTexture, "repeat");
+    ctx.fillRect(0, 0, ticketWidth, ticketHeight);
   }
+  ctx.strokeStyle = "#a16a51";
+  ctx.lineWidth = 1.1;
+  traceFrame(0);
+  ctx.stroke();
+  traceFrame(5);
+  ctx.stroke();
 
-  ticket.setAttribute("aria-label", title + ", " + date + (note ? ", " + note : ""));
-  saveButton.disabled = !selectedMovie || !validDate || posterLoading || exporting;
+  drawPoster();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#66211b";
+  drawFittedText(title, 292, 94, 186, 3, 35, 18, "bold");
+
+  ctx.beginPath();
+  ctx.moveTo(205, 142);
+  ctx.lineTo(380, 142);
+  ctx.stroke();
+
+  ctx.fillStyle = "#704333";
+  drawFittedText(note.replace(/\s+/g, " "), 292, 178, 188, 4, 14, 12, "normal");
+  drawStub(date);
+  ctx.restore();
+
+  ticket.setAttribute("aria-label", [title, date, note].filter(Boolean).join(", "));
+  const artReady = sampleCover.complete && paperTexture.complete;
+  saveButton.disabled = !validDate || !artReady || posterLoading || exporting;
 }
 
 // 출처: MDN HTMLCanvasElement.toBlob, URL.createObjectURL
@@ -302,4 +365,11 @@ search.addEventListener("submit", loadPlusOne);
 watchedDate.addEventListener("input", drawTicket);
 review.addEventListener("input", drawTicket);
 saveButton.addEventListener("click", saveTicket);
+sampleCover.addEventListener("load", drawTicket);
+paperTexture.addEventListener("load", drawTicket);
+sampleCover.addEventListener("error", drawTicket);
+paperTexture.addEventListener("error", drawTicket);
+sampleCover.src = TICKET_COVER_URL;
+paperTexture.src = TICKET_PAPER_URL;
+document.fonts.ready.then(drawTicket);
 drawTicket();
