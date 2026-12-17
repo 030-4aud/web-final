@@ -250,7 +250,7 @@ body.movie-ticket-page {
 
 .ticket-preview-art #ticket {
   width: min(100%, 360px);
-  filter: drop-shadow(0 4px 6px #1f232826);
+  filter: drop-shadow(0 4px 6px #0358be26);
 }
 
 #save-ticket {

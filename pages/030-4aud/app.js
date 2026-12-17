@@ -282,6 +282,7 @@ function drawTicketBackground() {
   drawImageCover(image, 0, 0, ticketWidth, ticketHeight);
   ctx.save();
   ctx.globalCompositeOperation = "saturation";
+  ctx.globalAlpha = 0.2;
   ctx.fillStyle = "#808080";
   ctx.fillRect(0, 0, ticketWidth, ticketHeight);
   ctx.restore();
