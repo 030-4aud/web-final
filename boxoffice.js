@@ -1,7 +1,7 @@
 /* 페이지: 박스오피스(boxoffice.html)   만든 사람: 허은서(030-4aud)
    맡은 기능: 필수 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
-   생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
+   생성형 AI 사용 기록: 있음(박스오피스 포스터 표시 수정) */
 
 // boxoffice.js : KOBIS 어제 박스오피스 불러오기(board.js의 기본형과 같은 짜임)
 async function loadBoxOffice() {
@@ -39,7 +39,7 @@ function renderBoxOffice(movies) {
   if (movies.length === 0) {
     setState(list, "empty", "어제 박스오피스 자료가 없습니다.");
   }
-  // TODO 필수 6: TMDB 영화 포스터 매칭을 만들어 여기서 부르기(파일 끝의 4단계 주석)
+  matchPosters(movies);
 }
 
 // formatNumber : 숫자(글자도 됨) ⇒ 천 단위 쉼표 글자(#2, #3과 같음)
@@ -65,13 +65,16 @@ function changeText(m) {
 // findPoster : 박스오피스 영화 한 편 => TMDB 포스터 경로(못 찾으면 null)
 async function findPoster(m) {
   try {
-    //1. 찾기: 영화명으로 TMDB 검색
+    const year = m.openDt.trim().slice(0, 4);
+    if (!year) return null;
+
+    // 1. 찾기: 영화명으로 TMDB 검색
     const data = await fetchJSON(tmdbUrl("search/movie", { query: m.movieNm }));
-    //2. 고르기, 3. 확인: 결과를 앞에서부터 보며 개봉 연도가 같은 영화를 고름
+    // 2, 3. 개봉 연도가 같고 포스터가 있는 첫 후보를 고름
     for (const r of data.results) {
       const date = r.release_date || ""; // 개봉일이 없으면 빈 글자(toMovie와 같음)
-      if (date.slice(0, 4) === m.openDt.slice(0, 4)) {
-        return r.poster_path || null; //그 영화의 포스터 경로(없으면 null)
+      if (date.slice(0, 4) === year && r.poster_path) {
+        return r.poster_path;
       }
     }
     return null; //0건이거나 연도가 같은 영화가 없음
