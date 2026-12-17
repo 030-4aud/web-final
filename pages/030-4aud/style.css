@@ -206,6 +206,10 @@ body.movie-ticket-page {
   justify-items: center;
 }
 
+.ticket-preview[hidden] {
+  display: none;
+}
+
 .ticket-preview-art {
   display: grid;
   justify-items: center;
