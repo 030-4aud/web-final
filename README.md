@@ -52,6 +52,8 @@
 | nan041768-ui | https://github.com/nan041768-ui/web-final/pull/3 |
 | sso1126 | https://github.com/sso1126/web-final/pull/4 |
 | nazign | https://github.com/nazign/web-final/pull/5 |
+| junwoo7420-tech | https://github.com/junwoo7420-tech/web-final/pull/14 |
+| iyun31013-crypto | https://github.com/iyun31013-crypto/web-final/pull/11 |
 
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
@@ -67,10 +69,12 @@
 | ktw6678 | 스파이더맨 시네마 보드 | https://github.com/030-4aud/web-final/pull/7 |
 | nan041768-ui | 과몰입보드 | https://github.com/030-4aud/web-final/pull/5 |
 | sso1126 | ChromaCel | https://github.com/030-4aud/web-final/pull/10 |
+| junwoo7420-tech | 랜덤 영화 추천 | https://github.com/030-4aud/web-final/pull/12 |
+| iyun31013-crypto | BOX:Best | https://github.com/030-4aud/web-final/pull/13 |
 
 ## 첫 사용자 의견과 고친 것
-- 받은 의견 3줄 : 그날의 영화표(보낸 사람의 플러스원 페이지)에서 검색, 날짜 선택, 영화표 이미지 저장 등의 기능을 확인하였습니다. 검색창에 공란을 기입하고 엔터 또는 검색 버튼 클릭시 "이 입력란을 작성하세요."라는 문구도 확인하였습니다.
-- 고친 것 1개 : 피드백에 수정사항이 없어, 사용자의 의견에 따라 변경된 건 없습니다.
+- 받은 의견 3줄 : 영화 제목 입력 칸에 영화 제목을 입력했을 때 key를 입력하라는 문구가 나옵니다.
+- 고친 것 1개 : 테스팅 중 파일로 확인하셔서 key값이 적용되지 않았을 때 입니다. 현재는 플러스원 키 값을 적용시킨 후입니다. (나머지는 피드백에 수정사항이 없어, 사용자의 의견에 따라 변경된 건 없습니다.)
 
 ## 생성형 AI 사용 내역
 
