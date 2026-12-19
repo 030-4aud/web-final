@@ -12,6 +12,8 @@ const CONFIG = {
     { id: "bowmouse", name: "무비 앤 북" },
     { id: "03hyunseok04-crypto", name: "일석이조" },
     { id: "sso1126", name: "ChromaCel" },
-    { id: "binbin-ai", name: "개봉일에 어떤 사건이?" }
+    { id: "binbin-ai", name: "개봉일에 어떤 사건이?" },
+    { id: "junwoo7420-tech", name: "랜덤 영화 추천" },
+    { id: "iyun31013-crypto", name: "BOX:Best" }
   ]
 };
